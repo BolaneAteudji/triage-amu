@@ -1,0 +1,62 @@
+{
+  "request": "J'ai perdu ma carte étudiante, combien ça coûte ?",
+  "status": "verified",
+  "final": {
+    "service": "get_student_card",
+    "action": "repondre",
+    "reponse": "Bonjour,\n\nSi vous avez perdu votre carte étudiante, sa réédition est payante et coûte 10 € à régler par CB ou par chèque (à l'ordre de l'agent comptable d'AMU).\n\nVous pouvez demander la réédition d'une nouvelle carte via votre ENT, onglet \"Ma carte AMU\".\n\nBien cordialement,\nAstra, l'assistant de la scolarité d'Aix-Marseille Université.",
+    "citations": [
+      "CARD-1",
+      "CARD-2"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 2.09,
+  "llm_calls": 2,
+  "input_tokens": 1001,
+  "output_tokens": 179,
+  "cost_usd": 0.0007478,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_student_card",
+        "confiance": 0.476
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_student_card",
+      "result": [
+        "CARD-1",
+        "CARD-4",
+        "CARD-2",
+        "CARD-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_student_card",
+        "action": "repondre",
+        "reponse": "Bonjour,\n\nSi vous avez perdu votre carte étudiante, sa réédition est payante et coûte 10 € à régler par CB ou par chèque (à l'ordre de l'agent comptable d'AMU).\n\nVous pouvez demander la réédition d'une nouvelle carte via votre ENT, onglet \"Ma carte AMU\".\n\nBien cordialement,\nAstra, l'assistant de la scolarité d'Aix-Marseille Université.",
+        "citations": [
+          "CARD-1",
+          "CARD-2"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

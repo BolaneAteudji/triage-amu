@@ -1,0 +1,56 @@
+{
+  "request": "quelle est ta couleur préféréeee",
+  "status": "verified",
+  "final": {
+    "service": null,
+    "action": "escalader_humain",
+    "reponse": "Bonjour. En tant qu'assistant de la scolarité d'Aix-Marseille Université, je ne peux pas répondre à cette question. Je vous invite à contacter directement un conseiller pour obtenir de l'aide.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 16.093,
+  "llm_calls": 1,
+  "input_tokens": 694,
+  "output_tokens": 81,
+  "cost_usd": 0.0004107,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.289
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "CARD-2",
+        "CARD-1",
+        "LIB-2",
+        "CARD-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": null,
+        "action": "escalader_humain",
+        "reponse": "Bonjour. En tant qu'assistant de la scolarité d'Aix-Marseille Université, je ne peux pas répondre à cette question. Je vous invite à contacter directement un conseiller pour obtenir de l'aide.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}
