@@ -1,87 +1,103 @@
-# TriageAMU
-
 # Astra : l'assistante d'orientation de la scolarité AMU
 
-Astra est un assistant LLM qui route les demandes des étudiants d'Aix-Marseille Université vers le bon service
+Astra lit la demande d'un étudiant, l'envoie au bon service de l'université et propose une réponse qui s'appuie uniquement sur la FAQ officielle d'AMU. Avant d'être proposée, chaque réponse est vérifiée, et corrigée si besoin.
 
+Projet réalisé pendant le hackathon du cours « Large Language Models in Data Science » (Aix-Marseille Université, 4 décembre 2026).
 
-Il route les demandes des étudiants d'Aix-Marseille Université vers le bon service
-et rédige une réponse **appuyée sur la FAQ**, vérifiée puis révisée par une boucle agent (3 essais maximum).
+## Équipe
 
-Projet du hackathon « Large Language Models in Data Science » (AMU, 4 décembre 2026).
+| Nom | Rôle |
+| --- | --- |
+| Diany Bolane | Produit, présentation et organisation Git |
+| Jules Eveillard | Agent et appels au LLM |
+| Kevin Loukanou | Vérification et évaluation |
+| Bourama Nimaga | Données et baseline |
 
-## Équipe :
-          - Diany Bolane
-          - Jules EVEILLARD
-          - Kevin LOUKANOU
-          - Bourama NIMAGA
+## Le problème
 
-## Problème
+La scolarité reçoit chaque jour beaucoup de demandes d'étudiants, et une bonne partie arrive au mauvais endroit : une question sur la carte étudiante envoyée à la bibliothèque, une question d'emploi du temps envoyée aux inscriptions… Un agent passe du temps à trier ces messages et à répondre encore et encore aux mêmes questions.
 
-La scolarité reçoit beaucoup de demandes mal adressées. TriageAMU :
+Astra fait ce premier tri à sa place et lui prépare une réponse avec ses sources. Quand elle n'est pas sûre d'elle, elle ne prend pas le risque d'inventer : elle transmet la demande à un humain.
 
-1. identifie le service concerné (emploi du temps, messagerie, inscriptions, carte étudiante, BU) ;
-2. retrouve les passages utiles de la FAQ ;
-3. rédige une réponse avec citations ;
-4. vérifie la réponse et la corrige si besoin, ou passe la main à un humain.
+## Comment fonctionne Astra
+
+Astra suit une boucle en quatre temps :
+
+1. **Classer** : un modèle d'embeddings (MiniLM) associé à une régression logistique devine le service concerné, avec un score de confiance.
+2. **Chercher** : Astra retrouve les trois passages de la FAQ AMU les plus proches de la demande (RAG).
+3. **Rédiger** : Gemini écrit une réponse en citant ces passages.
+4. **Vérifier** : des règles Python contrôlent que les citations existent et que chaque chiffre ou lien vient bien de la FAQ. Un second appel à Gemini vérifie ensuite que chaque phrase est appuyée par une source.
+
+Si la vérification échoue, Astra reçoit la liste précise des erreurs et réécrit sa réponse. Elle s'arrête dès qu'une réponse est validée, ou au bout de trois essais : la demande part alors vers un humain. Chaque étape est enregistrée dans une trace JSON, ce qui permet de rejouer et d'expliquer chaque décision.
 
 ## Installation
 
+Sous Windows, avec Anaconda :
+
 ```sh
-python -m venv .venv
-source .venv/bin/activate          # Windows : .venv\Scripts\Activate.ps1
+conda create -n triage python=3.11 -y
+conda activate triage
 pip install -r requirements.txt
-cp .env.example .env               # puis coller la clé GEMINI_API_KEY dans .env
+copy .env.example .env
 ```
 
-## Lancer
+Ouvrez ensuite le fichier `.env` et collez votre clé Gemini (gratuite sur [Google AI Studio](https://aistudio.google.com/apikey)) après `GEMINI_API_KEY=`. Ce fichier n'est jamais commité.
+
+## Lancer le projet
 
 ```sh
-python scripts/run_baseline.py                 # B0 seul, sans API : accuracy sur dev et test
-python scripts/run_agent.py "J'ai perdu ma carte étudiante, combien ça coûte ?"   # démo + trace
-python scripts/evaluate.py --limit 3           # essai rapide de la comparaison
-python scripts/evaluate.py                     # B0 / B1 / agent sur test + cas difficiles
-python -m pytest                               # tests hors ligne (vérificateur et boucle)
+python -m pytest                    # tests automatiques, sans appel à l'API
+python scripts/run_baseline.py      # baseline sans LLM : score du classifieur seul
+python scripts/run_agent.py "On m'a volé ma carte étudiante, est-ce que je dois payer ?"
+python scripts/evaluate.py          # comparaison complète des trois systèmes
 ```
 
-Sorties : `reports/results.csv` (une ligne par demande et par système), `reports/summary.csv`
-(tableau de comparaison) et `reports/traces/*.json` (une trace de boucle par demande).
+Les résultats sont écrits dans `reports/` : `summary.csv` pour le tableau de comparaison, `results.csv` pour le détail demande par demande, et `traces/` pour la trace de chaque boucle.
 
-## Systèmes comparés
+## Ce qu'on compare
 
-| Système | Routage | Réponse | Appels LLM |
+Pour savoir si la boucle vaut vraiment le coup, on compare Astra à deux systèmes plus simples, sur exactement les mêmes demandes :
+
+| Système | Comment il choisit le service | Comment il répond | Appels au LLM |
 | --- | --- | --- | --- |
-| B0 | MiniLM + régression logistique | modèle de réponse fixe | 0 |
-| B1 | un appel Gemini avec toute la FAQ | rédigée en un coup, sans vérification | 1 |
-| Agent | classifieur, puis Gemini | RAG + vérificateur (règles + relecture LLM) + révision, 3 essais max | 2 à 7 |
-
-Le vérificateur rejette un brouillon si : JSON incomplet, service ou action inconnus, citation absente
-des passages retrouvés, nombre ou lien absent des passages cités, réponse vide ou trop longue,
-ou affirmation jugée non appuyée par le relecteur LLM. Les erreurs sont renvoyées au LLM pour la révision.
-
-## Structure
-
-```text
-data/        train/dev/test (lab 4), hard_cases.json, faq.json (pages AMU)
-src/triage/  config, data, classifier (outil 1), retrieval (outil 2), llm, verify, agent
-scripts/     points d'entrée (baseline, évaluation)
-notebooks/   démo
-reports/     results.csv, traces/ (une trace JSON par demande), slides
-tests/       tests pytest
-```
-
-## Données
-
-- `train.json`, `dev.json` : demandes synthétiques du notebook `week_4_classification.ipynb` du cours.
-- `test.json` : `data/eval_data_week4.py` du cours (20 demandes, 4 par service).
-- `hard_cases.json` : cas difficiles écrits par l'équipe (ambigus, hors sujet, faits précis).
-- `faq.json` : passages copiés des pages AMU archivées par le lab 5 (21 octobre 2026), avec leur URL source.
-  À compléter : passages pour l'emploi du temps et la messagerie.
+| B0, sans LLM | MiniLM + régression logistique | une réponse type par service | 0 |
+| B1, un seul appel | Gemini, avec toute la FAQ | rédigée en une fois, sans vérification | 1 |
+| Astra | classifieur, puis Gemini | RAG, vérification et révision (3 essais max) | 2 à 7 |
 
 ## Résultats
 
-À compléter : tableau B0 / B1 / agent (qualité, temps, tokens, coût) et trace d'une boucle.
+*À compléter vers 14:30 avec les chiffres de l'évaluation.*
 
-## Code réutilisé
+| Système | Bon service | Réponses vérifiées | Temps moyen | Coût estimé |
+| --- | --- | --- | --- | --- |
+| B0, sans LLM | | | | 0 $ |
+| B1, un seul appel | | | | |
+| Astra | | | | |
 
-Inspiré des labs du cours (`labs/course_tools.py`, `labs/week5_helpers.py`, `labs/week3_helpers.py`).
+## Les données
+
+- **Entraînement et test** : les demandes d'étudiants du lab 4 du cours (50 pour l'entraînement, 10 pour le développement, 20 pour le test final).
+- **Cas difficiles** : des demandes écrites par l'équipe pour piéger Astra : ambiguës, hors sujet, ou qui exigent un chiffre précis.
+- **FAQ** : des passages copiés depuis les pages publiques d'AMU, chacun avec l'adresse de sa source.
+
+## Limites
+
+- Les demandes de test sont synthétiques : elles ont été écrites pour le cours, ce ne sont pas de vrais mails d'étudiants.
+- La FAQ est petite, une quinzaine de passages. Astra ne peut pas répondre mieux que ce qu'elle contient.
+- Gemini en version gratuite a un quota limité, et ses réponses peuvent légèrement varier d'un lancement à l'autre.
+
+## Organisation du code
+
+```text
+data/         demandes d'étudiants, cas difficiles et FAQ
+src/triage/   le code d'Astra : classifieur, recherche, appel à Gemini, vérificateur, boucle
+scripts/      les commandes à lancer
+tests/        les tests automatiques
+reports/      résultats et traces
+```
+
+## Méthode de travail
+
+Chaque tâche a son issue sur GitHub, et chaque issue sa branche. Aucune modification n'arrive sur `main` sans une Pull Request relue par un coéquipier, et les tests tournent automatiquement sur GitHub à chaque PR. Aucune clé API n'est commitée.
+
+Une partie du code s'inspire des labs du cours (`course_tools.py`, `week3_helpers.py`, `week5_helpers.py`).
