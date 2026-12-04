@@ -70,7 +70,7 @@ Pour savoir si la boucle vaut vraiment le coup, on compare Astra à deux systèm
 
 | Système | Bon service | Réponses vérifiées | Temps moyen | Coût estimé |
 | --- | --- | --- | --- | --- |
-| B0, sans LLM | | | | 0 $ |
+| B0, sans LLM | 70 % (14/20) | sans objet, B0 ne rédige pas de réponse | ≈ 7 ms | 0 $ |
 | B1, un seul appel | | | | |
 | Astra | | | | |
 
