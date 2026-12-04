@@ -21,7 +21,7 @@ CANDIDATES = [
     "Mon wifi eduroam ne marche pas, quel identifiant et quel mot de passe dois-je mettre ?",
     "Comment prolonger un emprunt, et combien de fois c'est possible ?",
     "Ma carte est abîmée, ça me coûtera 10 € comme pour une carte perdue ?",
-        "J'ai perdu ma carte : donnez-moi le prix, le délai de fabrication et l'adresse du guichet.",
+    "J'ai perdu ma carte : donnez-moi le prix, le délai de fabrication et l'adresse du guichet.",
     "J'ai démissionné le 15 septembre, expliquez-moi comment me faire rembourser.",
     "On m'a volé ma carte mais je n'ai pas porté plainte, c'est quand même gratuit ?",
     "BU Express : si je ne retire pas mon livre à temps, quelle est l'amende ?",
