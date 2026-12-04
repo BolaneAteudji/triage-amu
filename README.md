@@ -1,11 +1,19 @@
 # TriageAMU
 
-Assistant qui route les demandes des étudiants d'Aix-Marseille Université vers le bon service
+# Astra : l'assistante d'orientation de la scolarité AMU
+
+Astra est un assistant LLM qui route les demandes des étudiants d'Aix-Marseille Université vers le bon service
+
+
+Il route les demandes des étudiants d'Aix-Marseille Université vers le bon service
 et rédige une réponse **appuyée sur la FAQ**, vérifiée puis révisée par une boucle agent (3 essais maximum).
 
 Projet du hackathon « Large Language Models in Data Science » (AMU, 4 décembre 2026).
 
-**Équipe :** à compléter
+**Équipe :- Diany Bolane
+          - Jules EVEILLARD
+          - Kevin LOUKANOU
+          - Bourama NIMAGA
 
 ## Problème
 
