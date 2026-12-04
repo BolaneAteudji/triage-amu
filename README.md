@@ -10,7 +10,8 @@ et rédige une réponse **appuyée sur la FAQ**, vérifiée puis révisée par u
 
 Projet du hackathon « Large Language Models in Data Science » (AMU, 4 décembre 2026).
 
-## Équipe :- Diany Bolane
+## Équipe :
+          - Diany Bolane
           - Jules EVEILLARD
           - Kevin LOUKANOU
           - Bourama NIMAGA
