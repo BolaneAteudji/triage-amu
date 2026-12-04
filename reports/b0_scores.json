@@ -5,7 +5,7 @@
     "n": 10,
     "accuracy": 1.0,
     "f1_macro": 1.0,
-    "temps_s": 0.065,
+    "temps_s": 0.067,
     "par_service": {
       "check_email": {
         "precision": 1.0,
@@ -57,7 +57,7 @@
     "n": 20,
     "accuracy": 0.7,
     "f1_macro": 0.691,
-    "temps_s": 0.157,
+    "temps_s": 0.131,
     "par_service": {
       "check_email": {
         "precision": 1.0,
@@ -140,7 +140,7 @@
     "n": 10,
     "accuracy": 1.0,
     "f1_macro": 1.0,
-    "temps_s": 0.109,
+    "temps_s": 0.094,
     "par_service": {
       "check_email": {
         "precision": 1.0,
