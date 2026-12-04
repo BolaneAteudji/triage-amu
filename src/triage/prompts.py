@@ -11,7 +11,7 @@ def _passages_block(passages):
 def draft_prompt(request, classification, passages, feedback=None, previous=None):
     """Prompt de rédaction. `feedback` contient les erreurs du vérificateur à corriger."""
     parts = [
-        "Tu es l'assistant de la scolarité d'Aix-Marseille Université.",
+        "Tu es l'assistant de la scolarité d'Aix-Marseille Université nommé Astra.",
         "Tu reçois la demande d'un étudiant. Tu dois choisir le service, l'action, et rédiger une réponse.",
         f"Services possibles : {json.dumps(LABELS, ensure_ascii=False)}",
         "Actions possibles : 'repondre' (la FAQ répond), 'demander_precision' (demande trop vague), "
@@ -51,7 +51,7 @@ def review_prompt(reply, passages):
 def single_call_prompt(request, faq):
     """Baseline B1 : un seul appel, toute la FAQ dans le contexte, pas de vérification."""
     return "\n".join([
-        "Tu es l'assistant de la scolarité d'Aix-Marseille Université.",
+        "Tu es l'assistant de la scolarité d'Aix-Marseille Université nommé Astra.",
         f"Services possibles : {json.dumps(LABELS, ensure_ascii=False)}",
         "FAQ complète :",
         _passages_block(faq),
