@@ -25,6 +25,6 @@ GEMINI_MODEL_DEFAULT = "gemini-3.5-flash-lite"
 
 # Boucle agent
 MAX_ATTEMPTS = 3          # nombre maximal de brouillons
-CONFIDENCE_THRESHOLD = 0.6  # sous ce seuil, le classifieur n'est pas assez sûr
-TOP_K = 3                 # nombre de passages FAQ retrouvés
+CONFIDENCE_THRESHOLD = 0.3  # sous ce seuil, le classifieur n'est pas assez sûr
+TOP_K = 4              # nombre de passages FAQ retrouvés
 MAX_REPLY_WORDS = 120

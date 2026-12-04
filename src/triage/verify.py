@@ -43,12 +43,13 @@ def check_rules(draft, passages):
             errors.append("action 'repondre' sans aucune citation")
         cited_text = " ".join(known[c]["texte"] + " " + known[c]["source_url"]
                               for c in citations if c in known)
-        # Chaque nombre et chaque lien de la réponse doit apparaître dans un passage cité
+        # Chaque nombre (entier, pas une sous-chaîne) et chaque lien doit figurer dans un passage cité
+        cited_numbers = set(NUMBER.findall(cited_text))
         for number in NUMBER.findall(reply):
-            if number not in cited_text:
+            if number not in cited_numbers:
                 errors.append(f"le nombre '{number}' n'apparaît dans aucun passage cité")
         for url in URL.findall(reply):
-            if url.rstrip(".,") not in cited_text:
+            if url.rstrip(".,;:") not in cited_text:
                 errors.append(f"le lien '{url}' n'apparaît dans aucun passage cité")
     return errors
 

@@ -34,12 +34,7 @@ class GeminiClient:
         start = time.perf_counter()
         response, error = None, None
         try:
-            response = self.client.models.generate_content(
-                model=self.model,
-                contents=prompt,
-                config={"response_mime_type": "application/json", "temperature": 0.2,
-                        "max_output_tokens": 1024},
-            )
+            response = self._generate(prompt)            
             text = response.text or ""
             return json.loads(text)
         except json.JSONDecodeError as exc:
@@ -51,6 +46,22 @@ class GeminiClient:
         finally:
             self._record(role, response, time.perf_counter() - start, error)
 
+    def _generate(self, prompt):
+        """Réessaie si Gemini est surchargé (503) ou si le quota est atteint (429)."""
+        for wait in (5, 15, 30, None):
+            try:
+                return self.client.models.generate_content(
+                    model=self.model,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json", "temperature": 0.2,
+                            "max_output_tokens": 1024},
+                )
+            except Exception as exc:
+                if wait is None or not any(code in str(exc) for code in ("503", "429")):
+                    raise
+                print(f"Gemini indisponible, nouvel essai dans {wait} s")
+                time.sleep(wait)
+    
     def _record(self, role, response, elapsed_s, error):
         usage = getattr(response, "usage_metadata", None)
         tokens_in = getattr(usage, "prompt_token_count", None)

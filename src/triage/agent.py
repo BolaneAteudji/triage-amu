@@ -10,6 +10,13 @@ from triage.config import CONFIDENCE_THRESHOLD, MAX_ATTEMPTS, TRACES_DIR
 from triage.prompts import draft_prompt
 from triage.verify import verify
 
+QUOTA_WAIT_S = 20  # pause avant de réessayer si l'API répond « quota dépassé »
+
+
+def _wait_if_quota(exc):
+    if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+        time.sleep(QUOTA_WAIT_S)
+
 
 class TriageAgent:
     def __init__(self, classifier, retriever, client, use_llm_review=True, max_attempts=MAX_ATTEMPTS):
@@ -43,9 +50,12 @@ class TriageAgent:
             try:
                 new_draft = self.client.ask_json(
                     draft_prompt(request, classification, passages, feedback, draft), role="draft")
+                if not isinstance(new_draft, dict):
+                    raise ValueError("la sortie n'est pas un objet JSON")
             except Exception as exc:  # JSON invalide, quota, timeout : on le compte comme un échec
                 log("draft", attempt=attempt, error=str(exc))
                 feedback = [f"erreur technique : {exc}. Renvoyer un JSON valide."]
+                _wait_if_quota(exc)
                 continue
             draft = new_draft
             log("draft", attempt=attempt, result=draft)
@@ -59,7 +69,13 @@ class TriageAgent:
                     reason="service choisi par le LLM absent des passages")
 
             # Outil 4 : vérification indépendante
-            check = verify(draft, passages, self.client if self.use_llm_review else None)
+            try:
+                check = verify(draft, passages, self.client if self.use_llm_review else None)
+            except Exception as exc:  # relecture impossible : le brouillon n'est PAS considéré vérifié
+                log("verify", attempt=attempt, ok=False, errors=[], technical_error=str(exc))
+                feedback = None
+                _wait_if_quota(exc)
+                continue
             log("verify", attempt=attempt, ok=check["ok"], errors=check["errors"])
             if check["ok"]:
                 status = "verified"
@@ -67,7 +83,7 @@ class TriageAgent:
             feedback = check["errors"]
 
         if status != "verified":
-            log("stop", reason=f"{self.max_attempts} essais rejetés : escalade vers un humain")
+            log("stop", reason=f"{self.max_attempts} essais sans validation : escalade vers un humain")
             draft = {"service": classification["service"], "action": "escalader_humain",
                      "reponse": "Votre demande a été transmise à un agent de la scolarité.",
                      "citations": [], "brouillon_rejete": draft}
