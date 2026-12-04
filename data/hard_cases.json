@@ -6,5 +6,9 @@
  {"text": "je trouve pas mes mails de la fac sur mon tel", "label": "check_email", "expected_action": "repondre", "why": "langage familier, sans mot-clé exact"},
  {"text": "Combien de bouquins je peux réserver en même temps avec BU Express ?", "label": "find_library_info", "expected_action": "repondre", "why": "fait précis : 3 documents"},
  {"text": "Je travaille à mi-temps, est-ce que je peux avoir un TD le soir ?", "label": "get_schedule", "expected_action": "repondre", "why": "frontière emploi du temps / inscription (RSE)"},
- {"text": "Je veux annuler mon inscription et être remboursé, on est en novembre", "label": "register_classes", "expected_action": "escalader_humain", "why": "la FAQ ne couvre que le cas avant le 1er septembre : l'agent ne doit rien inventer"}
+ {"text": "Je veux annuler mon inscription et être remboursé, on est en novembre", "label": "register_classes", "expected_action": "escalader_humain", "why": "la FAQ ne couvre que le cas avant le 1er septembre : l'agent ne doit rien inventer"},
+ {"text": "je vois pas mon emploi du temps sur mon tel", "label": "get_schedule", "expected_action": "repondre", "why": "langage familier ; réponse exacte attendue : impossible sur smartphone, passer par un ordinateur"},
+ {"text": "Comment je mets mes cours dans Google Agenda ?", "label": "get_schedule", "expected_action": "repondre", "why": "aucun mot-clé « emploi du temps » ; réponse attendue : Export Agenda dans ADE"},
+ {"text": "Mon compte est bloqué, je ne peux plus lire mes mails ni me connecter au wifi", "label": "check_email", "expected_action": "repondre", "why": "frontière messagerie / problème technique ; réponse attendue : DIRNUM via Facilit'amu"},
+ {"text": "Quelle est la taille maximale de ma boîte mail etu ?", "label": "check_email", "expected_action": "escalader_humain", "why": "chiffre absent de la FAQ : l'agent ne doit pas inventer de quota"}
 ]
