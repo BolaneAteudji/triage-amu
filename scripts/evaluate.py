@@ -80,8 +80,8 @@ def main():
         time.sleep(args.pause)
 
     df = pd.DataFrame(rows)
-    # Comparaison Python (None == None compte comme correct pour les demandes hors service)
-    df["service_ok"] = [a == b for a, b in zip(df["service"], df["expected_service"])]
+    # pandas lit « aucun service » comme NaN : on le compare explicitement
+    df["service_ok"] = df["service"].fillna("aucun") == df["expected_service"].fillna("aucun")
     df["action_ok"] = [a == b for a, b in zip(df["action"], df["expected_action"])]
     REPORTS_DIR.mkdir(exist_ok=True)
     df.to_csv(REPORTS_DIR / "results.csv", index=False)
