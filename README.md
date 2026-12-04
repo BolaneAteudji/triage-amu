@@ -66,14 +66,11 @@ Pour savoir si la boucle vaut vraiment le coup, on compare Astra à deux systèm
 
 ## Résultats
 
-*À compléter vers 14:30 avec les chiffres de l'évaluation.*
-
-| Système | Bon service | Réponses vérifiées | Temps moyen | Coût estimé |
+| Système | Bon service | Réponses vérifiées | Temps moyen | Coût estimé (32 demandes) |
 | --- | --- | --- | --- | --- |
-| B0, sans LLM | 70 % (14/20) | sans objet, B0 ne rédige pas de réponse | ≈ 7 ms | 0 $ |
-| B1, un seul appel | | | | |
-| Astra | | | | |
-
+| B0, sans LLM | 75 % (24/32) | sans objet | ≈ 20 ms | 0 $ |
+| B1, un seul appel | 78 % (25/32) | 88 % (28/32) | ≈ 3,9 s | ≈ 0,024 $ |
+| Astra | 94 % (30/32) | 100 % (32/32) | ≈ 9,8 s | ≈ 0,015 $ (1 demande non comptée) |
 ## Les données
 
 - **Entraînement et test** : les demandes d'étudiants du lab 4 du cours (50 pour l'entraînement, 10 pour le développement, 20 pour le test final).
