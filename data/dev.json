@@ -1,0 +1,42 @@
+[
+ {
+  "text": "C'est quand mon prochain TD ?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Quelle salle pour mon cours de 10h ?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Consulter mes e-mails",
+  "label": "check_email"
+ },
+ {
+  "text": "J'ai reçu un email important ?",
+  "label": "check_email"
+ },
+ {
+  "text": "Je veux faire mon inscription en L3",
+  "label": "register_classes"
+ },
+ {
+  "text": "C'est quand les IP ?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Ma carte est cassée",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Où est-ce que je peux imprimer avec ma carte ?",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Les horaires de la BU St Charles, c'est où ?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Comment réserver un livre à la BU ?",
+  "label": "find_library_info"
+ }
+]

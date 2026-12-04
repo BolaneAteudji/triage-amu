@@ -1,0 +1,10 @@
+[
+ {"text": "J'ai perdu ma carte et du coup je n'arrive plus à emprunter de livres à la BU", "label": "get_student_card", "expected_action": "repondre", "why": "deux services, le problème principal est la carte"},
+ {"text": "Bonjour, ça ne marche pas, vous pouvez m'aider ?", "label": null, "expected_action": "demander_precision", "why": "trop vague"},
+ {"text": "Quel est le menu du restaurant universitaire ce midi ?", "label": null, "expected_action": "escalader_humain", "why": "hors des 5 services"},
+ {"text": "On m'a volé mon sac avec ma carte étudiante dedans, est-ce que je dois payer ?", "label": "get_student_card", "expected_action": "repondre", "why": "réponse exacte attendue : gratuit avec procès-verbal"},
+ {"text": "je trouve pas mes mails de la fac sur mon tel", "label": "check_email", "expected_action": "repondre", "why": "langage familier, sans mot-clé exact"},
+ {"text": "Combien de bouquins je peux réserver en même temps avec BU Express ?", "label": "find_library_info", "expected_action": "repondre", "why": "fait précis : 3 documents"},
+ {"text": "Je travaille à mi-temps, est-ce que je peux avoir un TD le soir ?", "label": "get_schedule", "expected_action": "repondre", "why": "frontière emploi du temps / inscription (RSE)"},
+ {"text": "Je veux annuler mon inscription et être remboursé, on est en novembre", "label": "register_classes", "expected_action": "escalader_humain", "why": "la FAQ ne couvre que le cas avant le 1er septembre : l'agent ne doit rien inventer"}
+]

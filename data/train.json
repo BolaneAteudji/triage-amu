@@ -1,0 +1,202 @@
+[
+ {
+  "text": "Où est mon emploi du temps?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Je veux voir mes cours de demain",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Afficher mon planning de la semaine",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Montre-moi mon emploi du temps",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Où est mon prochain cours?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "J'ai cours à quelle heure demain?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "C'est quoi mon planning pour mardi?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Dans quelle salle est mon TD de maths?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Est-ce que j'ai un CM cet après-midi?",
+  "label": "get_schedule"
+ },
+ {
+  "text": "Voir mon agenda de cours",
+  "label": "get_schedule"
+ },
+ {
+  "text": "J'ai un nouveau mail?",
+  "label": "check_email"
+ },
+ {
+  "text": "Ouvrir ma messagerie",
+  "label": "check_email"
+ },
+ {
+  "text": "Boite de réception",
+  "label": "check_email"
+ },
+ {
+  "text": "Consulter mes nouveaux emails",
+  "label": "check_email"
+ },
+ {
+  "text": "Y a-t-il des messages non lus?",
+  "label": "check_email"
+ },
+ {
+  "text": "Je veux lire mes mails",
+  "label": "check_email"
+ },
+ {
+  "text": "Accéder à ma boite mail",
+  "label": "check_email"
+ },
+ {
+  "text": "Montre-moi les derniers emails reçus",
+  "label": "check_email"
+ },
+ {
+  "text": "Où puis-je trouver ma messagerie étudiante?",
+  "label": "check_email"
+ },
+ {
+  "text": "Vérifier mes courriels",
+  "label": "check_email"
+ },
+ {
+  "text": "Comment je m'inscris à un cours?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Où sont les inscriptions pédas?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Je dois faire mon IP",
+  "label": "register_classes"
+ },
+ {
+  "text": "Comment s'inscrire aux cours du second semestre?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Je veux m'inscrire à une nouvelle matière",
+  "label": "register_classes"
+ },
+ {
+  "text": "Où se font les inscriptions pédagogiques?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Quand commencent les IP?",
+  "label": "register_classes"
+ },
+ {
+  "text": "Je dois choisir mes options pour l'année",
+  "label": "register_classes"
+ },
+ {
+  "text": "Aide pour l'inscription aux TD",
+  "label": "register_classes"
+ },
+ {
+  "text": "Valider mon inscription pédagogique",
+  "label": "register_classes"
+ },
+ {
+  "text": "J'ai perdu ma carte étudiante",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Refaire ma carte AMU",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Comment obtenir ma carte d'étudiant?",
+  "label": "get_student_card"
+ },
+ {
+  "text": "J'ai besoin de recharger ma carte AMU",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Ma carte étudiante ne fonctionne plus",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Où faire la demande pour la carte AMU?",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Le statut de ma carte étudiante",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Activer ma carte AMU",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Que faire si ma carte est volée?",
+  "label": "get_student_card"
+ },
+ {
+  "text": "Ma carte est expirée",
+  "label": "get_student_card"
+ },
+ {
+  "text": "La BU est ouverte?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Quels sont les horaires de la bibliothèque?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Je veux emprunter un livre",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Comment accéder à ma bibliothèque en ligne?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "La bibliothèque est-elle ouverte aujourd'hui?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Comment puis-je emprunter un document à la BU?",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Je cherche un livre sur l'histoire de l'art",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Accéder à mon compte lecteur de la BU",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Prolonger un prêt de livre",
+  "label": "find_library_info"
+ },
+ {
+  "text": "Où se trouve la BU de Luminy?",
+  "label": "find_library_info"
+ }
+]
