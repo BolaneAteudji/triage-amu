@@ -24,7 +24,7 @@ Astra fait ce premier tri à sa place et lui prépare une réponse avec ses sour
 Astra suit une boucle en quatre temps :
 
 1. **Classer** : un modèle d'embeddings (MiniLM) associé à une régression logistique devine le service concerné, avec un score de confiance.
-2. **Chercher** : Astra retrouve les trois passages de la FAQ AMU les plus proches de la demande (RAG).
+2. **Chercher** : Astra retrouve les quatres passages de la FAQ AMU les plus proches de la demande (RAG).
 3. **Rédiger** : Gemini écrit une réponse en citant ces passages.
 4. **Vérifier** : des règles Python contrôlent que les citations existent et que chaque chiffre ou lien vient bien de la FAQ. Un second appel à Gemini vérifie ensuite que chaque phrase est appuyée par une source.
 
@@ -80,7 +80,7 @@ Pour savoir si la boucle vaut vraiment le coup, on compare Astra à deux systèm
 ## Limites
 
 - Les demandes de test sont synthétiques : elles ont été écrites pour le cours, ce ne sont pas de vrais mails d'étudiants.
-- La FAQ est petite, une quinzaine de passages. Astra ne peut pas répondre mieux que ce qu'elle contient.
+- La FAQ est petite, 23 passages. Astra ne peut pas répondre mieux que ce qu'elle contient.
 - Gemini en version gratuite a un quota limité, et ses réponses peuvent légèrement varier d'un lancement à l'autre.
 
 ## Organisation du code
