@@ -8,7 +8,7 @@ Projet réalisé pendant le hackathon du cours « Large Language Models in Data 
 
 | Nom | Rôle |
 | --- | --- |
-| Diany Bolane | Produit, présentation et organisation Git |
+| Diany Bolane | Produit, présentation et organisation Git et interface web|
 | Jules Eveillard | Agent et appels au LLM |
 | Kevin Loukanou | Vérification et évaluation |
 | Bourama Nimaga | Données et baseline |
@@ -53,6 +53,17 @@ python scripts/evaluate.py          # comparaison complète des trois systèmes
 ```
 
 Les résultats sont écrits dans `reports/` : `summary.csv` pour le tableau de comparaison, `results.csv` pour le détail demande par demande, et `traces/` pour la trace de chaque boucle.
+
+## Discuter avec Astra
+
+Pour tester Astra comme une messagerie, lancez l'interface de chat :
+
+    python scripts/app.py
+
+Ouvrez ensuite http://127.0.0.1:7860 dans votre navigateur et posez votre question. Sous chaque réponse, Astra affiche le service choisi, le statut (vérifiée ou transmise à un humain) et le nombre d'essais. Chaque message est traité seul : Astra ne garde pas la mémoire de la conversation, puisqu'elle trie les demandes une par une.
+
+L'interface est faite avec Gradio et tourne uniquement en local. Elle utilise la clé Gemini de votre fichier `.env`.
+
 
 ## Ce qu'on compare
 
