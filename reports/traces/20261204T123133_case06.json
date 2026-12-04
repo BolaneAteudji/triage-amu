@@ -1,0 +1,56 @@
+{
+  "request": "Je voudrais ouvrir la pièce jointe reçue de la scolarité",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant l'ouverture d'une pièce jointe reçue par messagerie nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre dossier à un humain qui saura vous répondre.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.652,
+  "llm_calls": 1,
+  "input_tokens": 720,
+  "output_tokens": 75,
+  "cost_usd": 0.0004035,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.251
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-6",
+        "REG-1",
+        "CARD-3",
+        "SCHED-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant l'ouverture d'une pièce jointe reçue par messagerie nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre dossier à un humain qui saura vous répondre.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "request": "J'ai retrouvé ma carte après l'avoir déclarée perdue",
+  "status": "verified",
+  "final": {
+    "service": "get_student_card",
+    "action": "escalader_humain",
+    "reponse": "Bonjour, votre situation concernant une carte retrouvée après une déclaration de perte nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre demande à un agent humain qui pourra vous apporter une réponse adaptée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 32.031,
+  "llm_calls": 1,
+  "input_tokens": 694,
+  "output_tokens": 85,
+  "cost_usd": 0.0004207,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_student_card",
+        "confiance": 0.397
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_student_card",
+      "result": [
+        "CARD-1",
+        "CARD-2",
+        "CARD-3",
+        "CARD-4"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_student_card",
+        "action": "escalader_humain",
+        "reponse": "Bonjour, votre situation concernant une carte retrouvée après une déclaration de perte nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre demande à un agent humain qui pourra vous apporter une réponse adaptée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

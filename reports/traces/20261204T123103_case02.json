@@ -1,0 +1,56 @@
+{
+  "request": "Je change de groupe de TD, où voir mes nouveaux créneaux ?",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Pour toute modification de groupe de TD ou question concernant la mise à jour de vos créneaux, je vous invite à contacter directement votre scolarité afin qu'un agent puisse vous accompagner personnellement.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 13.222,
+  "llm_calls": 1,
+  "input_tokens": 767,
+  "output_tokens": 71,
+  "cost_usd": 0.00040760000000000004,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.279
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-1",
+        "CARD-2",
+        "REG-2",
+        "SCHED-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_schedule",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Pour toute modification de groupe de TD ou question concernant la mise à jour de vos créneaux, je vous invite à contacter directement votre scolarité afin qu'un agent puisse vous accompagner personnellement.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

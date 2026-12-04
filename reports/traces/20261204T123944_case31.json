@@ -1,0 +1,56 @@
+{
+  "request": "Quelle est la taille maximale de ma boîte mail etu ?",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je n'ai pas trouvé d'information concernant la taille maximale de votre boîte mail étudiante dans notre base de connaissances. Je transfère votre demande à un conseiller qui pourra vous renseigner.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 10.001,
+  "llm_calls": 1,
+  "input_tokens": 765,
+  "output_tokens": 80,
+  "cost_usd": 0.0004295,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "check_email",
+        "confiance": 0.349
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "check_email",
+      "result": [
+        "MAIL-6",
+        "MAIL-5",
+        "MAIL-1",
+        "MAIL-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je n'ai pas trouvé d'information concernant la taille maximale de votre boîte mail étudiante dans notre base de connaissances. Je transfère votre demande à un conseiller qui pourra vous renseigner.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "request": "Combien de bouquins je peux réserver en même temps avec BU Express ?",
+  "status": "verified",
+  "final": {
+    "service": "find_library_info",
+    "action": "repondre",
+    "reponse": "Bonjour. Avec BU Express, vous pouvez réserver jusqu'à 3 documents en même temps sur le catalogue et les retirer dans la bibliothèque universitaire de votre choix. Dès que le document est disponible, un e-mail vous invite à venir le retirer dans les 7 jours.",
+    "citations": [
+      "LIB-3"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 1.41,
+  "llm_calls": 2,
+  "input_tokens": 965,
+  "output_tokens": 128,
+  "cost_usd": 0.0006095,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.208
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-3",
+        "CARD-1",
+        "MAIL-6",
+        "SCHED-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "find_library_info",
+        "action": "repondre",
+        "reponse": "Bonjour. Avec BU Express, vous pouvez réserver jusqu'à 3 documents en même temps sur le catalogue et les retirer dans la bibliothèque universitaire de votre choix. Dès que le document est disponible, un e-mail vous invite à venir le retirer dans les 7 jours.",
+        "citations": [
+          "LIB-3"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

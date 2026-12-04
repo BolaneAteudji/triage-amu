@@ -1,0 +1,56 @@
+{
+  "request": "Le nom imprimé sur mon badge étudiant est erroné",
+  "status": "verified",
+  "final": {
+    "service": null,
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la correction d'une erreur sur le nom imprimé du badge étudiant. Je transfère votre demande à un conseiller de la scolarité qui pourra vous apporter une réponse adaptée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 4.221,
+  "llm_calls": 1,
+  "input_tokens": 785,
+  "output_tokens": 76,
+  "cost_usd": 0.0004255,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.263
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-1",
+        "REG-2",
+        "MAIL-1",
+        "MAIL-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": null,
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la correction d'une erreur sur le nom imprimé du badge étudiant. Je transfère votre demande à un conseiller de la scolarité qui pourra vous apporter une réponse adaptée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

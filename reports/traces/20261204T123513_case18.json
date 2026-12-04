@@ -1,0 +1,56 @@
+{
+  "request": "Une pénalité apparaît sur mon compte lecteur, qui contacter ?",
+  "status": "verified",
+  "final": {
+    "service": "find_library_info",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant une pénalité sur votre compte lecteur nécessite l'intervention d'un conseiller. Je transfère votre dossier au service compétent qui vous apportera une réponse personnalisée dans les plus brefs délais.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 17.394,
+  "llm_calls": 1,
+  "input_tokens": 739,
+  "output_tokens": 86,
+  "cost_usd": 0.0004367,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.257
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-2",
+        "CARD-2",
+        "SCHED-6",
+        "SCHED-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "find_library_info",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant une pénalité sur votre compte lecteur nécessite l'intervention d'un conseiller. Je transfère votre dossier au service compétent qui vous apportera une réponse personnalisée dans les plus brefs délais.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

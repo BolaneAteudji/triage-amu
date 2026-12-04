@@ -1,0 +1,56 @@
+{
+  "request": "Le paiement du remplacement de ma carte a été refusé",
+  "status": "verified",
+  "final": {
+    "service": "get_student_card",
+    "action": "escalader_humain",
+    "reponse": "Bonjour, je n'ai pas d'information dans la FAQ concernant le refus de paiement pour le remplacement d'une carte étudiante. Je transfère votre demande à un conseiller de la scolarité qui pourra vous apporter une aide personnalisée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 4.222,
+  "llm_calls": 1,
+  "input_tokens": 691,
+  "output_tokens": 90,
+  "cost_usd": 0.00043229999999999994,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_student_card",
+        "confiance": 0.415
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_student_card",
+      "result": [
+        "CARD-1",
+        "CARD-4",
+        "CARD-2",
+        "CARD-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_student_card",
+        "action": "escalader_humain",
+        "reponse": "Bonjour, je n'ai pas d'information dans la FAQ concernant le refus de paiement pour le remplacement d'une carte étudiante. Je transfère votre demande à un conseiller de la scolarité qui pourra vous apporter une aide personnalisée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

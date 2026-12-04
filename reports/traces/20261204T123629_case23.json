@@ -1,0 +1,60 @@
+{
+  "request": "On m'a volé mon sac avec ma carte étudiante dedans, est-ce que je dois payer ?",
+  "status": "verified",
+  "final": {
+    "service": "get_student_card",
+    "action": "repondre",
+    "reponse": "Bonjour,\n\nSi votre carte étudiante a été volée, sa réédition est gratuite sur présentation du procès-verbal de police ou de gendarmerie.\n\nAstra, votre assistant de la scolarité d'Aix-Marseille Université",
+    "citations": [
+      "CARD-4"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 7.661,
+  "llm_calls": 2,
+  "input_tokens": 902,
+  "output_tokens": 130,
+  "cost_usd": 0.0005956,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_student_card",
+        "confiance": 0.403
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_student_card",
+      "result": [
+        "CARD-1",
+        "CARD-2",
+        "CARD-4",
+        "CARD-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_student_card",
+        "action": "repondre",
+        "reponse": "Bonjour,\n\nSi votre carte étudiante a été volée, sa réédition est gratuite sur présentation du procès-verbal de police ou de gendarmerie.\n\nAstra, votre assistant de la scolarité d'Aix-Marseille Université",
+        "citations": [
+          "CARD-4"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

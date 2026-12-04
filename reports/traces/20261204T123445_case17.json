@@ -1,0 +1,56 @@
+{
+  "request": "Je cherche une prise électrique dans les espaces de lecture de la BU",
+  "status": "verified",
+  "final": {
+    "service": "find_library_info",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la localisation des prises électriques dans les espaces de lecture des bibliothèques universitaires. Je transfère votre demande à un conseiller qui pourra vous renseigner.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 32.257,
+  "llm_calls": 1,
+  "input_tokens": 737,
+  "output_tokens": 87,
+  "cost_usd": 0.00043860000000000004,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.338
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "find_library_info",
+      "result": [
+        "LIB-1",
+        "LIB-3",
+        "LIB-2",
+        "LIB-4"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "find_library_info",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la localisation des prises électriques dans les espaces de lecture des bibliothèques universitaires. Je transfère votre demande à un conseiller qui pourra vous renseigner.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

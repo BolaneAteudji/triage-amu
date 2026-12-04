@@ -1,0 +1,74 @@
+{
+  "request": "J'aimerais remplacer mon option de cinéma par une option de musique",
+  "status": "verified",
+  "final": {
+    "service": null,
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je transfère votre demande vers le service compétent pour qu'un agent puisse vous accompagner.",
+    "citations": []
+  },
+  "attempts": 2,
+  "elapsed_s": 1.366,
+  "llm_calls": 2,
+  "input_tokens": 1574,
+  "output_tokens": 145,
+  "cost_usd": 0.0008347,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.256
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-3",
+        "LIB-1",
+        "SCHED-5",
+        "LIB-2"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "Inscriptions et scolarité",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant le changement d'options pédagogiques. Je transfère votre demande vers le service de la scolarité pour qu'un agent puisse vous accompagner dans cette démarche.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": false,
+      "errors": [
+        "service inconnu 'Inscriptions et scolarité'"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 2,
+      "result": {
+        "service": null,
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je transfère votre demande vers le service compétent pour qu'un agent puisse vous accompagner.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 2,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 2"
+    }
+  ]
+}

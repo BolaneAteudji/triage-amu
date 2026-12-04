@@ -1,0 +1,56 @@
+{
+  "request": "Quel est le menu du restaurant universitaire ce midi ?",
+  "status": "verified",
+  "final": {
+    "service": null,
+    "action": "escalader_humain",
+    "reponse": "Bonjour. En tant qu'assistant de la scolarité d'Aix-Marseille Université, je ne peux pas répondre à votre demande concernant le menu du restaurant universitaire. Je vous invite à contacter directement le service compétent pour obtenir cette information.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.741,
+  "llm_calls": 1,
+  "input_tokens": 748,
+  "output_tokens": 87,
+  "cost_usd": 0.00044189999999999995,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.304
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_schedule",
+      "result": [
+        "SCHED-3",
+        "SCHED-4",
+        "SCHED-6",
+        "SCHED-2"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": null,
+        "action": "escalader_humain",
+        "reponse": "Bonjour. En tant qu'assistant de la scolarité d'Aix-Marseille Université, je ne peux pas répondre à votre demande concernant le menu du restaurant universitaire. Je vous invite à contacter directement le service compétent pour obtenir cette information.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

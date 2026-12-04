@@ -1,0 +1,60 @@
+{
+  "request": "je trouve pas mes mails de la fac sur mon tel",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "repondre",
+    "reponse": "Bonjour. Pour tout problème technique concernant la messagerie, vous pouvez contacter la DIRNUM via le lien suivant : https://facilitamu.univ-amu.fr",
+    "citations": [
+      "MAIL-5"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 12.547,
+  "llm_calls": 2,
+  "input_tokens": 954,
+  "output_tokens": 98,
+  "cost_usd": 0.0005312,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "check_email",
+        "confiance": 0.347
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "check_email",
+      "result": [
+        "MAIL-5",
+        "MAIL-6",
+        "MAIL-1",
+        "MAIL-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "repondre",
+        "reponse": "Bonjour. Pour tout problème technique concernant la messagerie, vous pouvez contacter la DIRNUM via le lien suivant : https://facilitamu.univ-amu.fr",
+        "citations": [
+          "MAIL-5"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "request": "Comment je mets mes cours dans Google Agenda ?",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "repondre",
+    "reponse": "Bonjour. Pour exporter votre emploi du temps dans un agenda comme Google Agenda, vous devez utiliser l'option « Export Agenda » dans ADE.",
+    "citations": [
+      "SCHED-4"
+    ]
+  },
+  "attempts": 2,
+  "elapsed_s": 70.891,
+  "llm_calls": 3,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.297
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-4",
+        "SCHED-6",
+        "SCHED-3",
+        "SCHED-2"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "step": "draft",
+      "attempt": 2,
+      "result": {
+        "service": "get_schedule",
+        "action": "repondre",
+        "reponse": "Bonjour. Pour exporter votre emploi du temps dans un agenda comme Google Agenda, vous devez utiliser l'option « Export Agenda » dans ADE.",
+        "citations": [
+          "SCHED-4"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 2,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 2"
+    }
+  ]
+}

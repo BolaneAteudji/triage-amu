@@ -1,0 +1,56 @@
+{
+  "request": "À quelle date se termine notre dernière séance de physique ?",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je ne dispose pas de cette information dans la FAQ concernant la date de fin de votre séance de physique. Je transfère votre demande à la scolarité qui pourra vous apporter une réponse.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 4.563,
+  "llm_calls": 1,
+  "input_tokens": 740,
+  "output_tokens": 78,
+  "cost_usd": 0.000417,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.264
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-2",
+        "SCHED-6",
+        "SCHED-2",
+        "CARD-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_schedule",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas de cette information dans la FAQ concernant la date de fin de votre séance de physique. Je transfère votre demande à la scolarité qui pourra vous apporter une réponse.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

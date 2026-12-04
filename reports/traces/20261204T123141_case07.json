@@ -1,0 +1,56 @@
+{
+  "request": "Mon espace de stockage de courriels est plein",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je n'ai pas d'information dans ma base de connaissances concernant la gestion de l'espace de stockage de la messagerie étudiante. Je transfère votre demande vers un conseiller qui pourra vous apporter une aide personnalisée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.895,
+  "llm_calls": 1,
+  "input_tokens": 729,
+  "output_tokens": 86,
+  "cost_usd": 0.00043369999999999997,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.26
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-2",
+        "CARD-2",
+        "LIB-3",
+        "CARD-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je n'ai pas d'information dans ma base de connaissances concernant la gestion de l'espace de stockage de la messagerie étudiante. Je transfère votre demande vers un conseiller qui pourra vous apporter une aide personnalisée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

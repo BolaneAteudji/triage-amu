@@ -1,0 +1,56 @@
+{
+  "request": "Comment retrouver un message dans les éléments envoyés ?",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant la recherche de messages dans les éléments envoyés ne peut être traitée directement par notre FAQ. Je vous invite à contacter un conseiller humain pour obtenir de l'aide.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.72,
+  "llm_calls": 1,
+  "input_tokens": 762,
+  "output_tokens": 77,
+  "cost_usd": 0.00042110000000000004,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "check_email",
+        "confiance": 0.36
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "check_email",
+      "result": [
+        "MAIL-5",
+        "MAIL-3",
+        "MAIL-6",
+        "MAIL-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant la recherche de messages dans les éléments envoyés ne peut être traitée directement par notre FAQ. Je vous invite à contacter un conseiller humain pour obtenir de l'aide.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}
