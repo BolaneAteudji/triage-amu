@@ -4,6 +4,8 @@ scikit-learn
 sentence-transformers
 google-genai
 python-dotenv
+matplotlib
+gradio
 jupyterlab
 ipykernel
 pytest
