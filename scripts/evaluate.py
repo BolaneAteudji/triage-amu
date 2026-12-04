@@ -21,7 +21,7 @@ TEMPLATE = "Bonjour, votre demande concerne le service « {} ». Elle lui a ét�
 
 
 def load_cases(limit=None):
-    cases = [{**r, "set": "test", "expected_action": "repondre"} for r in load_json("test")]
+    cases = [{**r, "set": "test", "expected_action": "escalader_humain"} for r in load_json("test")]
     cases += [{**r, "set": "difficile"} for r in load_json("hard_cases")]
     return cases[:limit] if limit else cases
 
