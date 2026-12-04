@@ -1,0 +1,56 @@
+{
+  "request": "Je veux annuler mon inscription et être remboursé, on est en novembre",
+  "status": "verified",
+  "final": {
+    "service": "register_classes",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Concernant votre demande d'annulation et de remboursement d'inscription en novembre, la FAQ n'indique pas la procédure pour ce cas spécifique hors délai. Je transfère votre demande au service de la scolarité pour qu'un conseiller puisse vous répondre.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 2.248,
+  "llm_calls": 1,
+  "input_tokens": 753,
+  "output_tokens": 93,
+  "cost_usd": 0.0004584,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.356
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "register_classes",
+      "result": [
+        "REG-2",
+        "REG-3",
+        "REG-1",
+        "LIB-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "register_classes",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Concernant votre demande d'annulation et de remboursement d'inscription en novembre, la FAQ n'indique pas la procédure pour ce cas spécifique hors délai. Je transfère votre demande au service de la scolarité pour qu'un conseiller puisse vous répondre.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

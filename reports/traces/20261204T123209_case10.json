@@ -1,0 +1,56 @@
+{
+  "request": "J'ai validé la mauvaise option, comment corriger mon choix ?",
+  "status": "verified",
+  "final": {
+    "service": "register_classes",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant la modification de votre choix d'option nécessite l'intervention de la scolarité. Je vous invite à contacter directement votre service de scolarité pour obtenir de l'aide.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 3.631,
+  "llm_calls": 1,
+  "input_tokens": 755,
+  "output_tokens": 80,
+  "cost_usd": 0.0004265,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.246
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "MAIL-6",
+        "SCHED-5",
+        "REG-2",
+        "SCHED-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "register_classes",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant la modification de votre choix d'option nécessite l'intervention de la scolarité. Je vous invite à contacter directement votre service de scolarité pour obtenir de l'aide.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "request": "Comment consulter les revues numériques de la bibliothèque depuis chez moi ?",
+  "status": "verified",
+  "final": {
+    "service": "find_library_info",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la consultation des revues numériques à distance. Je transfère votre demande vers un conseiller de la scolarité qui saura vous renseigner.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.714,
+  "llm_calls": 1,
+  "input_tokens": 737,
+  "output_tokens": 85,
+  "cost_usd": 0.0004336,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "find_library_info",
+        "confiance": 0.415
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "find_library_info",
+      "result": [
+        "LIB-1",
+        "LIB-4",
+        "LIB-2",
+        "LIB-3"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "find_library_info",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas d'informations dans ma base de connaissances concernant la consultation des revues numériques à distance. Je transfère votre demande vers un conseiller de la scolarité qui saura vous renseigner.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

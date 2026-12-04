@@ -1,0 +1,62 @@
+{
+  "request": "Le cours de statistiques a-t-il changé d'amphi ?",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "repondre",
+    "reponse": "Bonjour. Un problème pédagogique, comme un changement dans l'emploi du temps, se signale à la scolarité. Pour consulter vos horaires, connectez-vous à votre ENT, tapez « ade » dans la barre de recherche, puis cliquez sur « Planning des cours (ADE) », après avoir fait votre inscription administrative et activé votre ENT.",
+    "citations": [
+      "SCHED-2",
+      "SCHED-6"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 6.012,
+  "llm_calls": 2,
+  "input_tokens": 1085,
+  "output_tokens": 153,
+  "cost_usd": 0.000708,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.259
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-2",
+        "CARD-2",
+        "CARD-4",
+        "SCHED-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_schedule",
+        "action": "repondre",
+        "reponse": "Bonjour. Un problème pédagogique, comme un changement dans l'emploi du temps, se signale à la scolarité. Pour consulter vos horaires, connectez-vous à votre ENT, tapez « ade » dans la barre de recherche, puis cliquez sur « Planning des cours (ADE) », après avoir fait votre inscription administrative et activé votre ENT.",
+        "citations": [
+          "SCHED-2",
+          "SCHED-6"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

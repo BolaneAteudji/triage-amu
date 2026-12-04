@@ -1,0 +1,56 @@
+{
+  "request": "Une unité d'enseignement manque dans mon inscription pédagogique",
+  "status": "verified",
+  "final": {
+    "service": "register_classes",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Le service de la scolarité et de la vie étudiante gère les activités administratives, à l'exception de la pédagogie. Concernant votre problème d'unité d'enseignement manquante dans votre inscription pédagogique, je vous invite à contacter directement votre département de formation ou à escalader votre demande vers un conseiller humain pour obtenir de l'aide.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 2.887,
+  "llm_calls": 1,
+  "input_tokens": 748,
+  "output_tokens": 114,
+  "cost_usd": 0.0005094,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.425
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "register_classes",
+      "result": [
+        "REG-2",
+        "REG-3",
+        "REG-1",
+        "LIB-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "register_classes",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Le service de la scolarité et de la vie étudiante gère les activités administratives, à l'exception de la pédagogie. Concernant votre problème d'unité d'enseignement manquante dans votre inscription pédagogique, je vous invite à contacter directement votre département de formation ou à escalader votre demande vers un conseiller humain pour obtenir de l'aide.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

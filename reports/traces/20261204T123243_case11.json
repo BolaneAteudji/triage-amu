@@ -1,0 +1,56 @@
+{
+  "request": "Je veux abandonner une matière facultative ce semestre",
+  "status": "verified",
+  "final": {
+    "service": "register_classes",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant l'abandon d'une matière facultative ne peut pas être traitée directement avec les informations actuelles. Je transfère votre dossier à un conseiller de la scolarité qui pourra vous apporter une réponse adaptée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 27.194,
+  "llm_calls": 1,
+  "input_tokens": 725,
+  "output_tokens": 86,
+  "cost_usd": 0.0004325,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.271
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-6",
+        "CARD-3",
+        "CARD-2",
+        "MAIL-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "register_classes",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant l'abandon d'une matière facultative ne peut pas être traitée directement avec les informations actuelles. Je transfère votre dossier à un conseiller de la scolarité qui pourra vous apporter une réponse adaptée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

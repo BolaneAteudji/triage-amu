@@ -1,0 +1,56 @@
+{
+  "request": "Puis-je changer la photo de ma carte étudiante ?",
+  "status": "verified",
+  "final": {
+    "service": "get_student_card",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Votre demande concernant le changement de photo de votre carte étudiante nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre dossier à un agent humain qui pourra vous apporter une réponse adaptée.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.76,
+  "llm_calls": 1,
+  "input_tokens": 692,
+  "output_tokens": 85,
+  "cost_usd": 0.0004201,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_student_card",
+        "confiance": 0.397
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_student_card",
+      "result": [
+        "CARD-3",
+        "CARD-4",
+        "CARD-1",
+        "CARD-2"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_student_card",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Votre demande concernant le changement de photo de votre carte étudiante nécessite l'intervention d'un conseiller de la scolarité. Je transfère votre dossier à un agent humain qui pourra vous apporter une réponse adaptée.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

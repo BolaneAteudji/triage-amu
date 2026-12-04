@@ -1,0 +1,60 @@
+{
+  "request": "Je travaille à mi-temps, est-ce que je peux avoir un TD le soir ?",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "repondre",
+    "reponse": "Bonjour. Un régime spécial d'études permet d'être prioritaire dans le choix de groupe de TD et TP pour une meilleure gestion de son emploi du temps.",
+    "citations": [
+      "SCHED-1"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 7.957,
+  "llm_calls": 2,
+  "input_tokens": 934,
+  "output_tokens": 113,
+  "cost_usd": 0.0005627,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.273
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-6",
+        "SCHED-3",
+        "CARD-2",
+        "SCHED-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_schedule",
+        "action": "repondre",
+        "reponse": "Bonjour. Un régime spécial d'études permet d'être prioritaire dans le choix de groupe de TD et TP pour une meilleure gestion de son emploi du temps.",
+        "citations": [
+          "SCHED-1"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

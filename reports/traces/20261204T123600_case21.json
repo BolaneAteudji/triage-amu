@@ -1,0 +1,56 @@
+{
+  "request": "Bonjour, ça ne marche pas, vous pouvez m'aider ?",
+  "status": "verified",
+  "final": {
+    "service": null,
+    "action": "demander_precision",
+    "reponse": "Bonjour, je suis Astra, l'assistant de la scolarité d'Aix-Marseille Université. Pourriez-vous préciser quel est votre problème afin que je puisse vous aider au mieux ?",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 11.599,
+  "llm_calls": 1,
+  "input_tokens": 763,
+  "output_tokens": 76,
+  "cost_usd": 0.0004189,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.232
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-3",
+        "CARD-1",
+        "SCHED-2",
+        "SCHED-6"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": null,
+        "action": "demander_precision",
+        "reponse": "Bonjour, je suis Astra, l'assistant de la scolarité d'Aix-Marseille Université. Pourriez-vous préciser quel est votre problème afin que je puisse vous aider au mieux ?",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

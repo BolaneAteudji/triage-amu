@@ -1,0 +1,60 @@
+{
+  "request": "je vois pas mon emploi du temps sur mon tel",
+  "status": "verified",
+  "final": {
+    "service": "get_schedule",
+    "action": "repondre",
+    "reponse": "Bonjour. Je suis Astra, l'assistant de la scolarité d'Aix-Marseille Université. Il est impossible de visualiser son emploi du temps ADE depuis un smartphone : il faut se connecter depuis un ordinateur.",
+    "citations": [
+      "SCHED-3"
+    ]
+  },
+  "attempts": 1,
+  "elapsed_s": 15.151,
+  "llm_calls": 2,
+  "input_tokens": 936,
+  "output_tokens": 118,
+  "cost_usd": 0.0005758,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "get_schedule",
+        "confiance": 0.344
+      },
+      "unsure": false
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "get_schedule",
+      "result": [
+        "SCHED-3",
+        "SCHED-6",
+        "SCHED-2",
+        "SCHED-5"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "get_schedule",
+        "action": "repondre",
+        "reponse": "Bonjour. Je suis Astra, l'assistant de la scolarité d'Aix-Marseille Université. Il est impossible de visualiser son emploi du temps ADE depuis un smartphone : il faut se connecter depuis un ordinateur.",
+        "citations": [
+          "SCHED-3"
+        ]
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}

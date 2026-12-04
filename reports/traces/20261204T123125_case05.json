@@ -1,0 +1,56 @@
+{
+  "request": "Le courrier de mon enseignant est peut-être dans les indésirables",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je vous invite à contacter le service compétent pour votre situation concernant la messagerie étudiante, car je ne dispose pas des éléments nécessaires pour vous répondre précisément.",
+    "citations": []
+  },
+  "attempts": 1,
+  "elapsed_s": 0.617,
+  "llm_calls": 1,
+  "input_tokens": 736,
+  "output_tokens": 72,
+  "cost_usd": 0.00040079999999999993,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.263
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "SCHED-3",
+        "MAIL-6",
+        "SCHED-6",
+        "LIB-1"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je vous invite à contacter le service compétent pour votre situation concernant la messagerie étudiante, car je ne dispose pas des éléments nécessaires pour vous répondre précisément.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 1"
+    }
+  ]
+}
