@@ -1,0 +1,85 @@
+{
+  "request": "Le courrier de mon enseignant est peut-être dans les indésirables",
+  "status": "verified",
+  "final": {
+    "service": "check_email",
+    "action": "escalader_humain",
+    "reponse": "Bonjour. Je ne dispose pas d'informations dans la FAQ concernant les courriers indésirables ou les messages des enseignants. Je vous transfère vers un conseiller.",
+    "citations": []
+  },
+  "attempts": 2,
+  "elapsed_s": 8.882,
+  "llm_calls": 2,
+  "input_tokens": 1756,
+  "output_tokens": 158,
+  "cost_usd": 0.0009218,
+  "trace": [
+    {
+      "step": "classify",
+      "result": {
+        "service": "register_classes",
+        "confiance": 0.263
+      },
+      "unsure": true
+    },
+    {
+      "step": "search_faq",
+      "service_filter": null,
+      "result": [
+        "LIB-1",
+        "CARD-2",
+        "LIB-2",
+        "REG-2"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 1,
+      "result": {
+        "service": "check_email",
+        "action": "repondre",
+        "reponse": "Bonjour. Pour consulter vos messages et vérifier si vous avez reçu des communications de vos enseignants, y compris dans vos courriers indésirables, je vous invite à vous connecter directement sur votre messagerie étudiante d'Aix-Marseille Université. Restant à votre disposition si besoin.",
+        "citations": []
+      }
+    },
+    {
+      "step": "search_faq",
+      "service_filter": "check_email",
+      "result": [
+        "MAIL-1",
+        "MAIL-2",
+        "LIB-1",
+        "CARD-2"
+      ],
+      "reason": "service choisi par le LLM absent des passages"
+    },
+    {
+      "step": "verify",
+      "attempt": 1,
+      "ok": false,
+      "errors": [
+        "action 'repondre' sans aucune citation"
+      ]
+    },
+    {
+      "step": "draft",
+      "attempt": 2,
+      "result": {
+        "service": "check_email",
+        "action": "escalader_humain",
+        "reponse": "Bonjour. Je ne dispose pas d'informations dans la FAQ concernant les courriers indésirables ou les messages des enseignants. Je vous transfère vers un conseiller.",
+        "citations": []
+      }
+    },
+    {
+      "step": "verify",
+      "attempt": 2,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "step": "stop",
+      "reason": "vérifié à l'essai 2"
+    }
+  ]
+}
