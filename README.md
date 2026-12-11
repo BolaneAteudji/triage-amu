@@ -1,4 +1,4 @@
-# Astra : l'assistante d'orientation de la scolarité AMU
+# Astra : l'assistante d'orientation de la scolarité AMU, projet réalisé lors du Hackathon Data Engineering AMU MAster2 data science   
 
 Astra lit la demande d'un étudiant, l'envoie au bon service de l'université et propose une réponse qui s'appuie uniquement sur la FAQ officielle d'AMU. Avant d'être proposée, chaque réponse est vérifiée, et corrigée si besoin.
 
